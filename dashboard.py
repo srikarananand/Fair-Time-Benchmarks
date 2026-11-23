@@ -43,6 +43,8 @@ st.markdown(
   header[data-testid="stHeader"] {{height: 0; background: transparent;}}
   .block-container {{max-width: 1200px; padding-top: 2.6rem; padding-bottom: 4rem;}}
   p, li {{font-size: 1rem; line-height: 1.6; color: {INK};}}
+  li {{margin-bottom: .35rem;}}
+  p.note {{font-size: .9rem; color: {MUTED};}}
   h1 {{font-size: 2.35rem !important; font-weight: 700 !important; letter-spacing: -0.02em; color: {INK};
        padding: 0 0 .35rem 0 !important;}}
   h3 {{font-size: 1.3rem !important; font-weight: 600 !important; color: {INK}; padding-top: .4rem !important;}}
@@ -62,7 +64,8 @@ st.markdown(
 
   /* KPI cards */
   .kpi {{background: {SURFACE}; border: 1px solid {RULE}; border-radius: 8px; padding: 1.05rem 1.15rem 1rem 1.15rem;
-         height: 100%; border-top: 3px solid {ACCENT};}}
+         min-height: 215px; border-top: 3px solid {ACCENT};}}
+  .kpi .k {{white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}}
   .kpi .k {{font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: {MUTED};}}
   .kpi .v {{font-size: 2.3rem; font-weight: 700; line-height: 1.1; margin: .45rem 0 .35rem 0; color: {INK};
             font-variant-numeric: tabular-nums;}}
@@ -93,13 +96,16 @@ st.markdown(
   .step.hl .n {{color: {ACCENT};}}
 
   /* report tables */
-  table.rpt {{width: 100%; border-collapse: collapse; font-size: .93rem; margin: .3rem 0 1rem 0;
+  table.rpt {{width: 100%; border-collapse: collapse; font-size: .93rem; margin: .3rem 0 1rem 0; border: none !important;
               font-variant-numeric: tabular-nums;}}
+  table.rpt th, table.rpt td {{font-family: {FONT} !important; border-left: none !important; border-right: none !important;
+              border-top: none !important; background: transparent !important; letter-spacing: normal;}}
+  table.rpt tr:hover td {{background: {PANEL} !important;}}
   table.rpt th {{text-align: left; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
                  color: {MUTED}; border-bottom: 1.5px solid {INK}; padding: .5rem .6rem; white-space: nowrap;}}
   table.rpt td {{padding: .5rem .6rem; border-bottom: 1px solid {GRID}; color: {INK}; vertical-align: top;}}
   table.rpt td.num, table.rpt th.num {{text-align: right; white-space: nowrap;}}
-  table.rpt tr.total td {{font-weight: 600; border-top: 1.5px solid {INK}; border-bottom: none;}}
+  table.rpt tr.total td {{font-weight: 600; border-top: 1.5px solid {INK} !important; border-bottom: none;}}
   .pill {{font-size: .8rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; white-space: nowrap;}}
   .pill.slow {{background: #fbeee3; color: {WATCH};}}
   .pill.fast {{background: #e8f0fb; color: {ACCENT};}}
@@ -257,7 +263,7 @@ with tabs[0]:
     section("Headline KPIs")
     c = st.columns(4, gap="medium")
     with c[0]:
-        kpi("Segments newly benchmarked", f"{P['phase3_segments'] // 1000}K",
+        kpi("Coverage added", f"{P['phase3_segments'] // 1000}K",
             f"{share_unmatched:.0%} of all segments", "neutral",
             f"Segments with no route match, out of {P['total_segments']:,}. Phase 3 benchmarks them all.")
     with c[1]:
@@ -505,15 +511,15 @@ with tabs[3]:
     fig.update_xaxes(tickfont=dict(size=13, color=INK))
     show(style(fig, 380))
 
-    left, right = st.columns([1.1, 1], gap="large")
+    left, right = st.columns([1.6, 1], gap="large")
     with left:
         section("Benchmark build-up")
         bench = dict((n, m) for n, m, _ in A.ROUTE_DEMO)
-        rows = [{"Component": n, "Source": s, "Minutes": f"{m}",
+        rows = [{"Component": n, "Procedure": s.replace(" procedure", ""), "Minutes": f"{m}",
                  "Google Maps": f"{A.GOOGLE_MAPS[n]}" if n in A.GOOGLE_MAPS else "–",
                  "Difference": f"{m - A.GOOGLE_MAPS[n]:+d}" if n in A.GOOGLE_MAPS else "–"}
                 for n, m, s in A.ROUTE_DEMO]
-        rows.append({"Component": "Trip benchmark", "Source": "", "Minutes": f"{roll['total']}",
+        rows.append({"Component": "Trip benchmark", "Procedure": "", "Minutes": f"{roll['total']}",
                      "Google Maps": "", "Difference": ""})
         table(pd.DataFrame(rows), num=("Minutes", "Google Maps", "Difference"), total_last=True)
     with right:
