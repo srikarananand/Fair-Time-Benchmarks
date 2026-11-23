@@ -2,6 +2,8 @@
 
 **Peer-group segmentation that gives every driving segment a fair expected time, including the 42% that had never been driven the same way twice.**
 
+**Where this started:** my Oklahoma State University industry capstone (spring 2025, team of four) with a U.S. bulk tank-truck carrier. This repository is the redesigned, KPI-report version of that work; I led the segment clustering.
+
 [Live dashboard](https://driverclustering.streamlit.app/) · [Portfolio](https://srikarananand.github.io/)
 
 ---

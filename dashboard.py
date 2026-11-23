@@ -236,7 +236,7 @@ n_flagged = len(drivers_50) - n_within
 # ---------------------------------------------------------------------------
 # Header
 # ---------------------------------------------------------------------------
-md('<div class="eyebrow">Operations analytics · KPI report</div>')
+md('<div class="eyebrow">Operations analytics · KPI report · Oklahoma State University industry capstone</div>')
 st.title("Fair Time Benchmarks for Unmatched Routes")
 md(
     f'<p class="lede">How long <b>should</b> a trip take? A U.S. bulk tank-truck carrier needed that answer to judge '
