@@ -4,7 +4,7 @@
 
 **Where this started:** my Oklahoma State University industry capstone (spring 2025, team of four) with a U.S. bulk tank-truck carrier. This repository is the redesigned, KPI-report version of that work; I led the segment clustering.
 
-[Live dashboard](https://driverclustering.streamlit.app/) · [Portfolio](https://srikarananand.github.io/)
+[Live dashboard](https://driverclustering.streamlit.app/) · [Business analysis: stakeholders, KPI definitions, requirements, as-is / to-be](docs/business-analysis.md) · [Portfolio](https://srikarananand.github.io/)
 
 ---
 
